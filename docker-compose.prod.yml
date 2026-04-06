@@ -1,0 +1,18 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: apps/server/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"  # localhost only — Nginx proxies from port 443
+    volumes:
+      - journal_data:/data
+    environment:
+      DB_PATH: /data/app.db
+      PORT: 3000
+    env_file:
+      - .env
+
+volumes:
+  journal_data:
