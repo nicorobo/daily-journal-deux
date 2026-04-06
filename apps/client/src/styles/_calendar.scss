@@ -1,0 +1,23 @@
+@use "variables" as *;
+
+.contribution-graph {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $border-radius;
+  padding: $space-md $space-lg;
+
+  &__title {
+    color: $color-text-muted;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: $space-md;
+  }
+
+  // Override react-activity-calendar defaults
+  .react-activity-calendar {
+    color: $color-text-muted;
+    font-size: $font-size-sm;
+  }
+}

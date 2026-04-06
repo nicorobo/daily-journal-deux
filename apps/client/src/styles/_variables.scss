@@ -1,0 +1,39 @@
+// Colors
+$color-bg: #0d1117;
+$color-surface: #161b22;
+$color-border: #30363d;
+$color-text: #e6edf3;
+$color-text-muted: #7d8590;
+$color-accent: #58a6ff;
+$color-accent-hover: #79c0ff;
+$color-danger: #f85149;
+$color-success: #3fb950;
+
+// Graph activity levels (GitHub-style greens)
+$color-level-0: #161b22;
+$color-level-1: #0e4429;
+$color-level-2: #006d32;
+$color-level-3: #26a641;
+$color-level-4: #39d353;
+
+// Spacing
+$space-xs: 4px;
+$space-sm: 8px;
+$space-md: 16px;
+$space-lg: 24px;
+$space-xl: 40px;
+
+// Typography
+$font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+$font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+$font-size-sm: 12px;
+$font-size-base: 14px;
+$font-size-lg: 16px;
+
+// Layout
+$max-width: 720px;
+$border-radius: 6px;
+$border-radius-sm: 4px;
+
+// Transitions
+$transition: 150ms ease;

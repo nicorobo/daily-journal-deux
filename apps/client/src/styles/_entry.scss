@@ -1,0 +1,191 @@
+@use "variables" as *;
+@use "sass:color";
+
+// Entry input area
+.entry-input {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+
+  &__row {
+    display: flex;
+    gap: $space-sm;
+    align-items: flex-end;
+  }
+
+  &__textarea {
+    flex: 1;
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $border-radius;
+    color: $color-text;
+    font-family: $font-family;
+    font-size: $font-size-base;
+    padding: $space-sm $space-md;
+    resize: none;
+    min-height: 40px;
+    line-height: 1.5;
+    transition: border-color $transition;
+
+    &::placeholder {
+      color: $color-text-muted;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-accent;
+    }
+  }
+
+  &__submit {
+    background: $color-accent;
+    border: none;
+    border-radius: $border-radius;
+    color: #fff;
+    cursor: pointer;
+    font-size: $font-size-base;
+    font-weight: 500;
+    padding: $space-sm $space-md;
+    white-space: nowrap;
+    transition: background-color $transition;
+
+    &:hover {
+      background: $color-accent-hover;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+}
+
+// Day group
+.day-group {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+
+  &__header {
+    color: $color-text-muted;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: $space-sm 0 $space-xs;
+    border-bottom: 1px solid $color-border;
+    margin-bottom: $space-xs;
+  }
+
+  &__entries {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 4px; // keep droppable area when empty
+  }
+
+  &--drag-over &__entries {
+    background: rgba($color-accent, 0.05);
+    border-radius: $border-radius-sm;
+  }
+}
+
+// Individual entry item
+.entry-item {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $border-radius;
+  padding: $space-sm $space-md;
+  display: flex;
+  align-items: flex-start;
+  gap: $space-sm;
+  transition: border-color $transition, background-color $transition;
+
+  &:hover {
+    border-color: color.adjust($color-border, $lightness: 10%);
+  }
+
+  &--dragging {
+    opacity: 0.5;
+    border-color: $color-accent;
+  }
+
+  &__drag-handle {
+    color: $color-text-muted;
+    cursor: grab;
+    padding: 2px;
+    flex-shrink: 0;
+    margin-top: 2px;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    svg {
+      display: block;
+    }
+  }
+
+  &__content {
+    flex: 1;
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-width: 0;
+  }
+
+  &__textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid $color-accent;
+    color: $color-text;
+    font-family: $font-family;
+    font-size: $font-size-base;
+    line-height: 1.5;
+    resize: none;
+    padding: 0;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: $space-xs;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity $transition;
+  }
+
+  &:hover &__actions {
+    opacity: 1;
+  }
+
+  &__action-btn {
+    background: none;
+    border: none;
+    color: $color-text-muted;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: $border-radius-sm;
+    font-size: $font-size-sm;
+    transition: color $transition;
+
+    &:hover {
+      color: $color-text;
+    }
+
+    &--danger:hover {
+      color: $color-danger;
+    }
+  }
+}
