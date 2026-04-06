@@ -137,3 +137,15 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# SQLite databases
+*.db
+*.db-wal
+*.db-shm
+
+# Bun
+bun.lockb
+
+# OS
+.DS_Store
+Thumbs.db

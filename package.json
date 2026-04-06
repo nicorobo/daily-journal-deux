@@ -1,0 +1,12 @@
+{
+  "name": "daily-journal-deux",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "docker-compose up",
+    "client:dev": "bun --cwd apps/client run dev",
+    "server:dev": "bun --cwd apps/server run dev",
+    "db:generate": "bun --cwd packages/db run generate",
+    "db:migrate": "bun --cwd packages/db run migrate"
+  }
+}
