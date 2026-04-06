@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 bun install
 
 # Local development (both services via Docker)
-bun run dev            # docker-compose up
+bun run dev            # docker compose up
 # OR run individually:
 bun run client:dev     # Vite dev server at http://localhost:5173
 bun run server:dev     # Hono server at http://localhost:3000
@@ -68,6 +68,13 @@ bun --cwd apps/server run start
 | `DO_SSH_KEY` | Server deploy — private SSH key contents |
 | `API_KEY` | Server deploy — written to `.env` on droplet |
 | `VITE_CLIENT_ORIGIN` | Server deploy — CORS origin (GH Pages URL) |
+
+## Docker / local dev notes
+
+- **Source-only volume mounts**: docker-compose mounts only `src/` directories, not the whole repo. This is intentional — macOS node_modules contain platform-specific binaries that don't work in Linux containers. node_modules are installed during `docker build` and stay inside the image. If you add a new package, rebuild with `docker compose build`.
+- **Bun transitive deps are not hoisted across workspace packages**: if a file in `apps/server` imports a package directly (e.g. `drizzle-orm`), that package must be in `apps/server/package.json` even if it's already a dependency of `packages/db`. Bun resolves from the importing file's package, not the root.
+- **`bun --cwd <dir> run <script>` is unreliable**: Bun silently shows its own help output instead of an error when something goes wrong with `--cwd`. Use `WORKDIR` in Dockerfiles instead.
+- **Stale Docker layer cache**: if `bun install` behaves unexpectedly (wrong package count, missing packages), run `docker compose build --no-cache` to force a fresh install.
 
 ## Extending for future apps
 
