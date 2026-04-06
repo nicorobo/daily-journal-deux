@@ -1,0 +1,44 @@
+name: Deploy Server to Digital Ocean
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/server/**"
+      - "packages/db/**"
+      - "packages/shared/**"
+      - "docker-compose.prod.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy repo to droplet
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.DO_HOST }}
+          username: ${{ secrets.DO_USER }}
+          key: ${{ secrets.DO_SSH_KEY }}
+          source: ".,!node_modules,!apps/client,!apps/client/**"
+          target: "~/daily-journal"
+          strip_components: 0
+
+      - name: Deploy on droplet
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.DO_HOST }}
+          username: ${{ secrets.DO_USER }}
+          key: ${{ secrets.DO_SSH_KEY }}
+          script: |
+            cd ~/daily-journal
+            # Write env file from secrets
+            cat > .env <<EOF
+            API_KEY=${{ secrets.API_KEY }}
+            CLIENT_ORIGIN=${{ secrets.VITE_CLIENT_ORIGIN }}
+            EOF
+            # Rebuild and restart
+            docker compose -f docker-compose.prod.yml up -d --build
+            docker system prune -f --filter "until=24h"
