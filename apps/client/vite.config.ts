@@ -12,6 +12,10 @@ export default defineConfig({
       scss: { api: "modern-compiler" },
     },
   },
+  server: {
+    host: true, // bind to 0.0.0.0 inside Docker
+    port: 5173,
+  },
   // GitHub Pages sub-path deployment
   base: "/daily-journal-deux/",
   build: {

@@ -1,0 +1,22 @@
+FROM oven/bun:1
+
+WORKDIR /app
+
+# Copy workspace manifests first for layer caching
+COPY package.json bun.lock ./
+COPY packages/shared/package.json ./packages/shared/
+COPY packages/db/package.json     ./packages/db/
+COPY apps/client/package.json     ./apps/client/
+
+# Install Linux-native dependencies inside the image
+RUN bun install
+
+# Copy source (will be overridden by volume mounts in docker-compose)
+COPY . .
+
+EXPOSE 5173
+
+# Run from the client workspace directory so bun finds node_modules correctly
+WORKDIR /app/apps/client
+
+CMD ["bun", "run", "dev"]

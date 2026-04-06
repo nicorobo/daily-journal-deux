@@ -36,6 +36,7 @@
         "@hono/zod-validator": "^0.4.0",
         "@journal/db": "workspace:*",
         "@journal/shared": "workspace:*",
+        "drizzle-orm": "^0.44.0",
         "hono": "^4.7.0",
         "zod": "^3.24.0",
       },

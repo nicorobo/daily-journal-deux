@@ -6,8 +6,11 @@ services:
     ports:
       - "3000:3000"
     volumes:
-      - .:/app                  # hot reload: all workspace source files
-      - /app/node_modules       # keep container node_modules isolated
+      # Mount only source files — node_modules stay as Linux-native from the image build
+      - ./apps/server/src:/app/apps/server/src
+      - ./packages/db/src:/app/packages/db/src
+      - ./packages/db/migrations:/app/packages/db/migrations
+      - ./packages/shared/src:/app/packages/shared/src
       - journal_data:/data      # persistent SQLite
     environment:
       DB_PATH: /data/app.db
@@ -17,15 +20,17 @@ services:
       - .env
 
   client:
-    image: oven/bun:1
-    working_dir: /app
-    command: bun --cwd apps/client run dev --host 0.0.0.0
+    build:
+      context: .
+      dockerfile: apps/client/Dockerfile.dev
     ports:
       - "5173:5173"
     volumes:
-      - .:/app
-      - /app/node_modules
-      - /app/apps/client/node_modules
+      # Mount only source files — node_modules stay as Linux-native from the image build
+      - ./apps/client/src:/app/apps/client/src
+      - ./apps/client/index.html:/app/apps/client/index.html
+      - ./apps/client/vite.config.ts:/app/apps/client/vite.config.ts
+      - ./packages/shared/src:/app/packages/shared/src
     environment:
       VITE_API_URL: http://localhost:3000
     env_file:
