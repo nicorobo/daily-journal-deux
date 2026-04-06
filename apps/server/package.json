@@ -1,0 +1,16 @@
+{
+  "name": "@journal/server",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "bun --hot run src/index.ts",
+    "start": "bun run src/index.ts"
+  },
+  "dependencies": {
+    "hono": "^4.7.0",
+    "@hono/zod-validator": "^0.4.0",
+    "zod": "^3.24.0",
+    "@journal/db": "workspace:*",
+    "@journal/shared": "workspace:*"
+  }
+}
